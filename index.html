@@ -369,7 +369,7 @@ function rc(i){const c=RC[i];
 <div class="frow"><span>새 펫 무게</span><b>${Math.round(kgOut).toLocaleString()}kg</b></div>
 <div class="frow"><span>크기</span><b>${W.x.toFixed(2)}x → 크기 배수 x${W.sm.toFixed(2)}</b></div>
 <div class="frow"><span>이어받는 변이</span><b>${esc(trTxt)}</b></div>
-${add?`<div class="frow"><span>새로 바를 변이</span><b>${esc(addN.join(', '))} → 배율 x${T.toFixed(2)}</b></div>`:''}
+${add?`<div class="frow"><span>새로 바를 변이</span><b>${esc(addN.join(', '))} (+${add.toFixed(2)}) → 배율 x${W.T.toFixed(2)} → x${T.toFixed(2)}</b></div><div class="frow"><span>변이로 늘어난 수익</span><b>+${fmt(c.inc*W.sm*add)}/초 (+${(add/W.T*100).toFixed(1)}%)</b></div>`:''}
 <div class="fbig">${fmt(out)}/초</div>
 <small>${fmt(c.inc)} × 크기 ${W.sm.toFixed(2)} × 배율 ${T.toFixed(2)} = ${fmt(out)} · ${B?`비교: ${esc(A.p[0])} ${fmt(A.A)} | ${esc(B.p[0])} ${fmt(B.A)} · `:`내 ${esc(A.p[0])} ${fmt(A.A)}/초 · `}${B?'이긴 펫':'내 펫'}보다 ${fmt(out-W.A)}/초 더 벌어요${c.inc2?' · 이 펫 기본 수익은 자료마다 15B와 26B로 엇갈려요':''}</small>
 <small>장소: ${esc(c.w)} · ${esc(c.p)}</small>`}
