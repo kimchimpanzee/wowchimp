@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<!--
+  © 2026 우와침팬지 (WowChimp). All rights reserved.
+  이 사이트의 코드·디자인·글·계산 방식은 우와침팬지의 저작물입니다.
+  허락 없이 복사·수정·재배포하거나, AI 학습·AI로 똑같은 사이트를 만드는 데 쓰는 것을 금지합니다.
+  Unauthorized copying, modification, redistribution, or use of this site's code or content
+  for AI training or AI-generated copies is prohibited.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noai, noimageai">
+<meta name="copyright" content="© 2026 우와침팬지. 무단 복사·수정·배포 금지">
+<title>우와침팬지</title>
+<meta name="claude:search" content="로블록스 계란훔치기(계훔) 유튜버 우와침팬지의 공식 홈페이지. 유튜브 방송 링크, 디바인 알 마지막 출현 기록, 펫 수익·합성 비용 계산기, 최신 쇼츠 목록, 어깨 펫 아이템 판매 링크, 협찬 문의를 한 페이지에서 볼 수 있다. 노란 바탕에 갈색 침팬지 캐릭터가 크게 그려진 팬 사이트 형식.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--y:light-dark(#ffd400,#2a2108);--bg:light-dark(#fffbea,#17120a);--card:light-dark(#ffffff,#241c10);--ink:light-dark(#2b1708,#fff4dc);--sub:light-dark(#6b4a2c,#d9c4a2);--br:#6b3d1f;--pk:#ff4f78;--line:light-dark(#2b1708,#6b5236)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,5vw,44px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:3px solid var(--line);font-weight:900;text-decoration:none;background:var(--card);color:var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--pk);outline-offset:3px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--y);border-bottom:3px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+nav b{font-family:Jua,sans-serif;font-size:26px;font-weight:400;display:flex;align-items:center;gap:8px}
+nav b img{width:38px;height:38px;border-radius:50%;border:2px solid var(--line)}
+nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav .links a{padding:10px 12px;text-decoration:none;font-weight:700;white-space:nowrap;border-radius:10px}
+nav .links a:hover{background:rgba(0,0,0,.08)}
+</style>
+<nav><div class="wrap"><b><img src="chimp.webp" alt="">우와침팬지</b>
+<div class="links"><a href="#divine">디바인 기록</a><a href="#calc">계훔 계산기</a><a href="#shorts">최신 쇼츠</a><a href="#pet">어깨 펫</a><a href="#contact">협찬 문의</a></div></div></nav>
+
+<style>
+.hero{background:var(--y);border-bottom:3px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:44px 56px}
+.hero h1{font-size:clamp(52px,9vw,104px);color:var(--ink)}
+.hero p{font-size:19px;max-width:30em;margin:18px 0 26px;color:var(--ink)}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.yt{background:#ff0033;color:#fff;border-color:#2b1708}
+.cz{background:#00ffa3;color:#06281b;border-color:#2b1708}
+.face{width:100%;max-width:470px;justify-self:center;aspect-ratio:1;border-radius:50%;border:5px solid var(--line);box-shadow:12px 12px 0 var(--line);background:#ffd400 url(chimp.webp) center/cover}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tags span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero .row,.tags{justify-content:center}.hero p{margin-inline:auto}.face{max-width:300px;order:-1}}
+</style>
+<header class="hero"><div class="wrap">
+<div>
+<h1>우와침팬지</h1>
+<p><b>로블록스</b> 게임을 하는 침팬지 채널이에요. 여러 가지 게임을 생방송으로 함께 즐겨요. 놀러 와서 같이 봐 주세요!</p>
+<div class="row">
+<a class="btn yt" href="https://www.youtube.com/channel/UCvaQaYHbsGRb8Dus7fLdY5A?sub_confirmation=1">▶ 유튜브 구독</a>
+
+</div>
+<div class="tags"><span>#로블록스</span><span>#계훔</span><span>#stealanegg</span><span>#roblox</span></div>
+</div>
+<div class="face" role="img" aria-label="우와침팬지 캐릭터"></div>
+</div></header>
+
+<style>
+#divine{padding:56px 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.head p{margin:6px 0 0;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.eg{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:4px}
+.eg .n{font-family:Jua,sans-serif;font-size:22px}
+.eg .pic{width:72px;height:72px;object-fit:contain;justify-self:center;margin-bottom:2px}
+.eg .en{font-size:13px;color:var(--sub)}
+.eg .t{font-weight:900;font-size:18px}
+.eg.new{background:var(--pk);color:#fff}.eg.new .en{color:#ffe3ea}
+.bar{height:8px;border-radius:9px;background:light-dark(#f1e6c8,#3a2d18);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--br)}
+.eg.new .bar i{background:#fff}
+.ev{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.ev span{border:2px dashed var(--line);border-radius:12px;padding:6px 12px;font-weight:700}
+.note{font-size:13px;color:var(--sub);margin-top:14px}
+</style>
+<section id="divine"><div class="wrap">
+<div class="head"><div><h2>디바인 알 마지막 출현</h2><p>오래 안 나온 알일수록 막대가 길어요. 30분 안에 나온 알은 분홍색이에요.</p></div></div>
+<div class="grid" id="eggs"></div>
+<div class="ev" id="evs"></div>
+<p class="note" id="basis"></p>
+<p class="note">알 그림: 디스코드 SenZ V2 알림 봇 이모지</p>
+</div></section>
+
+<style>
+#calc{padding:56px 0;background:light-dark(#fff3c4,#1f180c);border-top:3px solid var(--line)}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.cb{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:22px}
+.cb h3{font-size:26px;margin-bottom:6px}
+.cb>p{margin:0 0 14px;color:var(--sub);font-size:15px}
+.f{display:grid;gap:6px;margin-bottom:12px}
+.f label,.lab{font-weight:700;font-size:15px}
+.f input,.f select{font:inherit;font-size:16px;min-height:46px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.f input:focus-visible,.f select:focus-visible{outline:3px solid var(--pk);outline-offset:1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mu{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.mu label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:2px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;background:var(--bg)}
+.mu input{width:18px;height:18px;accent-color:var(--pk)}
+.mu img{width:28px;height:28px;object-fit:contain}
+.mu .gone{font-size:11px;font-weight:400;color:var(--sub);margin-left:2px}
+.mu label:has(input:checked) .gone{color:#ffe3ea}
+.pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.pk button{font:inherit;font-size:13px;font-weight:700;line-height:1.25;color:var(--ink);background:var(--bg);border:2px solid transparent;border-radius:14px;padding:8px 4px 6px;transition:transform .1s;display:grid;justify-items:center;gap:2px;cursor:pointer;min-height:44px}
+.pk button img{width:52px;height:52px;object-fit:contain;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.pk button small{font-size:12px;font-weight:400;color:var(--sub)}
+.pk button:hover{border-color:var(--line)}
+.pk button[aria-checked=true]{background:var(--pk);color:#fff;border-color:#fff;box-shadow:0 0 0 2px var(--pk)}.pk button[aria-checked=true] small{color:#ffe3ea}
+.pk button:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.mu label:has(input:checked){background:var(--pk);color:#fff}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700}
+.chk input{width:20px;height:20px;accent-color:var(--pk)}
+.res{background:var(--y);border:3px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:4px;margin-top:6px}
+.res .big{font-family:Jua,sans-serif;font-size:clamp(30px,5vw,40px);line-height:1.1;color:var(--ink)}
+.res .sm{font-size:14px;color:var(--ink)}
+[hidden]{display:none!important}
+#spick[hidden]+input,#rowb>input{grid-column:2/-1}
+#sa,#sb{min-width:96px}
+.rar{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:0 10px;margin-bottom:8px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;max-width:240px}
+.pp{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--bg)}.pph{display:flex;gap:10px;align-items:center;margin-bottom:8px}.pph b{font-size:16px}.pph select{flex:1;min-width:0}.ppr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ppr label{display:grid;gap:4px;font-size:13px;font-weight:700}.ppr input,.pph select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-width:0;width:100%}select option{color:#2b1708;background:#fff}.ppm{margin-top:8px}.ppm summary{cursor:pointer;font-size:14px;font-weight:700;min-height:32px}@media(max-width:560px){.ppr{grid-template-columns:1fr}}
+#rowb[hidden]{display:none}
+.fz{display:grid;grid-template-columns:1fr auto 1fr auto 1.1fr;gap:10px;align-items:stretch;margin-bottom:12px}
+.fc{border:3px solid var(--line);border-radius:16px;padding:12px;background:var(--bg);display:grid;gap:8px;align-content:start;min-width:0}
+.fr2{background:#ffd400;color:#2b1708;border-color:#2b1708}.fr2 small{color:#2b1708}.fr2 .frow b{word-break:keep-all;overflow-wrap:anywhere}
+.fci{display:grid;justify-items:center;text-align:center;gap:2px}.fci img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.fci b{font-size:17px}.fci small{font-size:12px;opacity:.8}
+.fl{display:grid;gap:4px;font-size:13px;font-weight:700}.fl input,.fl select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-width:0;width:100%}.fl .uw select{width:76px}
+.fap{font-size:14px}.fap b{font-size:17px;color:var(--pk)}
+.lab2{font-size:13px;font-weight:700}
+.mu.mu2{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:4px}.mu.mu2 label{font-size:12px;padding:2px 7px;min-height:30px;width:auto}.mu.mu2 img{width:18px;height:18px}.fc{align-self:start}
+.vr{display:flex;flex-wrap:wrap;gap:6px}.vr label,.mu2 label{display:flex;align-items:center;gap:4px;font-size:13px;border:2px solid var(--line);border-radius:999px;padding:4px 8px;cursor:pointer;min-height:36px}.vr input,.mu2 input{margin:0}
+.fsw{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}.fsw[hidden],.fc[hidden],.fop[hidden]{display:none}.fsw select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}.fsw small{font-size:13px;color:var(--sub)}
+.fz.solo{grid-template-columns:1fr auto 1.1fr}
+.fop{display:grid;place-items:center;font-size:28px;font-weight:900;text-align:center}.fop small{font-size:11px;font-weight:700;line-height:1.3}
+.frow{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px dashed rgba(43,23,8,.3);padding-bottom:4px}.frow b{text-align:right}
+.fbig{font-family:Jua,sans-serif;font-size:36px;line-height:1.1;margin-top:4px}
+@media(max-width:900px){.fz{grid-template-columns:1fr}.fop{font-size:22px}.fop br{display:none}}
+footer .cpy{font-size:12px;opacity:.75;margin-top:6px}
+.sel2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.sel2 select{font:inherit;font-size:15px;min-height:44px;padding:0 8px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-width:0}@media(max-width:560px){.sel2{grid-template-columns:1fr}}
+.uw{display:flex;gap:6px;min-width:0}.uw input{flex:1;min-width:0}.uw select{flex:none;width:76px;font:inherit;font-size:16px;min-height:44px;padding:0 6px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+#spick[hidden]+.uw,#rowb>.uw{grid-column:2/-1}
+.fr{display:grid;grid-template-columns:minmax(44px,max-content) minmax(0,1fr) minmax(0,1.6fr);gap:8px;align-items:center;margin-bottom:8px}
+.fr input,.fr select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.rc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:12px}
+.rc button{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px;text-align:left;cursor:pointer;display:grid;gap:6px}
+.rc button[aria-checked=true]{border-color:var(--pk);box-shadow:0 0 0 2px var(--pk)}
+.rc .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:700}
+.rc img{width:40px;height:40px;object-fit:contain}
+.rc .ph{width:40px;height:40px;border-radius:50%;background:light-dark(#efe2c0,#3a2d18);display:grid;place-items:center;font-size:12px}
+.rc small{color:var(--sub);font-size:13px}
+.src{font-size:13px;color:var(--sub);margin-top:16px}
+@media(max-width:860px){.cg{grid-template-columns:1fr}}
+</style>
+<section id="calc"><div class="wrap">
+<div class="head"><div><h2>계훔 계산기</h2><p>수익 칸 옆에서 단위(K 천, M 백만, B 십억, T 조, Qa 천조)를 고르고 숫자만 적으면 돼요. 숫자 뒤에 B, T를 직접 붙여 써도 돼요.</p></div></div>
+<div class="cg">
+
+<div class="cb">
+<h3>펫 수익 계산기</h3>
+<p>펫·무게·변형·돌연변이를 넣으면 최종 초당 수익을 계산식과 함께 보여줘요.</p>
+<div class="f"><span class="lab">펫 고르기</span><select id="rar" class="rar" aria-label="등급"><option value="D">디바인</option><option value="E">이터널</option><option value="S">시크릿</option></select><div class="pk" id="petpick" role="radiogroup" aria-label="펫 고르기"></div></div>
+<div class="f" id="baserow" hidden><label for="base">이 펫의 기본 수익 ($/초, 보통 크기·돌연변이 없을 때)</label><input id="base" inputmode="decimal" value="1.8B"></div>
+
+<div class="f"><label for="wt">무게 (kg) — 게임에 나온 무게</label><input id="wt" type="number" min="0" step="any" placeholder="비우면 보통 크기"><input id="bw" type="hidden" value="260"></div>
+<div class="f"><label for="cur">게임에 나온 지금 수익 ($/초) — 변형이 이미 붙어 있는 값 그대로 (모르면 비워요)</label><input id="cur" inputmode="decimal" placeholder="예: 12.5B"></div>
+<span class="lab">지금 붙어 있는 변형 (여러 개 고를 수 있어요)</span>
+<div class="mu" id="var"></div>
+<span class="lab">새로 붙일 돌연변이 (여러 개 고르면 더해져요)</span>
+<div class="mu" id="mus"></div>
+<label class="chk"><input type="checkbox" id="pass"> Money 패스 x2 있음</label>
+<div class="res"><span class="sm" id="r1w" style="font-weight:700;font-size:16px"></span><span class="sm">최종 초당 수익</span><span class="big" id="r1">-</span><span class="sm" id="r1b"></span></div>
+</div>
+
+<div class="cb">
+<h3>퓨즈 계산기</h3>
+<p>퓨즈 기계(내 기지)에 같은 펫 3마리를 넣으면 그 펫 알 1개가 나와요. 드는 돈과, 새 펫이 얼마 이상 벌어야 이득인지 알려줘요.</p>
+
+<div class="fr"><b>1번</b><input id="fs1" inputmode="decimal" value="1.8B" aria-label="1번 펫 수익 ($/초)"><select id="fm1" aria-label="1번 돌연변이"></select></div>
+<div class="fr"><b>2번</b><input id="fs2" inputmode="decimal" value="1.8B" aria-label="2번 펫 수익 ($/초)"><select id="fm2" aria-label="2번 돌연변이"></select></div>
+<div class="fr"><b>3번</b><input id="fs3" inputmode="decimal" value="1.8B" aria-label="3번 펫 수익 ($/초)"><select id="fm3" aria-label="3번 돌연변이"></select></div>
+<p style="font-size:13px;margin:0 0 8px;color:var(--sub)">칸마다 게임에 나온 그 펫의 초당 수익(예: 13.7B)과 돌연변이를 넣어요. 돌연변이는 비용 계산에만 써요(돌연변이 있는 펫은 비용 2배).</p>
+<div class="res"><span class="sm">퓨즈 비용</span><span class="big" id="r2">-</span><span class="sm" id="r2b"></span></div>
+</div>
+<div class="cb" style="grid-column:1/-1">
+<h3>합성 계산기 (정해진 조합)</h3>
+<p>합성은 정해진 두 펫을 넣어야 새 펫이 나와요. 조합을 고르면 넣는 펫과 나오는 펫, 수익이 얼마나 달라지는지 보여줘요.</p>
+<div class="rc" id="recipes" role="radiogroup" aria-label="합성 조합"></div>
+<div class="fsw" id="fsw"><b>내가 넣는 펫</b><select id="fsel" aria-label="내가 넣는 펫"></select><small>이 조합은 내 펫 하나만 적으면 돼요 — 결과는 내 펫 기준</small></div>
+<div class="fz">
+<div class="fc" id="fca"></div>
+<div class="fop" id="fplus">+</div>
+<div class="fc" id="fcb"></div>
+<div class="fop">→<small>수익 높은 펫의<br>크기·변이가<br>이어져요</small></div>
+<div class="fc fr2" id="fcr"></div>
+</div>
+<div class="pp"><div class="pph"><b>합성 후 새로 바를 변이 (선택)</b></div><div class="mu" id="snew"></div></div>
+<p style="font-size:13px;margin:10px 0 0;color:var(--sub)">계산 규칙: 두 펫 중 초당 수익이 더 높은 펫의 크기와 변형·돌연변이가 새 펫으로 이어져요. 새 펫 무게 = 이긴 펫 무게 × (새 펫 기본 무게 ÷ 이긴 펫 기본 무게) — 크기 배수가 그대로 유지돼요. 출처: stealanegg.tools 의식 합성 계산기 화면(유튜버 밍 영상 10:18에 나온 화면). 펫 기본 수익·무게는 game.guide 값이에요. 장소·조건은 공략 사이트(10월 기준) 정보라 크리스마스 업데이트 이후 바뀌었을 수 있어요.</p>
+</div>
+
+</div>
+<p class="src">공식 출처: game.guide 계란훔치기 데이터(게임 버전 855, 2026년 12월 5일 기준)를 우리 말로 정리했어요. 펫별 기본 수익과 기본 무게는 game.guide 펫 목록(디바인 12월 27일, 시크릿·이터널 12월 29일 확인). 시크릿·이터널은 지금 바이옴 둥지에서 나오는 펫만 넣었어요, 돌연변이 배수는 game.guide 돌연변이 목록(12월 28일 확인)과 디스코드 펫 계산기에 나온 값이에요. "못 얻음"은 지금 게임에서 새로 얻을 수 없는 돌연변이예요(디스코드 펫 계산기 기준). 돌연변이 그림: Images: Game.Guide (game.guide) 12월 20일 크리스마스 업데이트는 반영 안 됐고, 게임 안에서 직접 확인한 값은 아니라서 실제와 조금 다를 수 있어요. 크기 배수 공식: 무게 비율(무게 ÷ 기본 무게)이 125배(크기 5x) 이하면 비율^(37/60), 넘으면 비율^0.4 × 125^(13/60). 크기 x = 무게 비율의 세제곱근이에요(위키 공식, 게임 안에서 여러 번 맞춰 본 값과 일치한다고 알려짐).</p>
+</div></section>
+
+<style>
+#shorts{padding:56px 0;background:var(--br);color:#fff4dc}
+#shorts .head p{color:#e9d3b4}
+.sc{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.sh{flex:0 0 200px;scroll-snap-align:start;text-decoration:none;color:#2b1708;background:#ffd400;border:3px solid #2b1708;border-radius:20px;aspect-ratio:9/14;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.sh:nth-child(3n+2){background:#ffb8c8}.sh:nth-child(3n){background:#bfe9ff}
+.sh .em{font-size:64px;line-height:1}
+.sh .tt{font-family:Jua,sans-serif;font-size:21px;line-height:1.2}
+.sh .d{font-size:13px;font-weight:700}
+.nav2{display:flex;gap:8px}
+.nav2 button{width:48px;height:48px;border-radius:50%;border:3px solid #2b1708;background:#ffd400;font-size:20px;font-weight:900;cursor:pointer;color:#2b1708}
+#shorts .btn{background:#ffd400;color:#2b1708;border-color:#2b1708;margin-top:18px}
+</style>
+<section id="shorts"><div class="wrap">
+<div class="head"><div><h2>최신 쇼츠</h2><p>누르면 유튜브에서 바로 볼 수 있어요.</p></div>
+<div class="nav2"><button id="pv" aria-label="이전">‹</button><button id="nx" aria-label="다음">›</button></div></div>
+<div class="sc" id="list"></div>
+<a class="btn" href="https://www.youtube.com/channel/UCvaQaYHbsGRb8Dus7fLdY5A/shorts">쇼츠 전체 보기</a>
+</div></section>
+
+<style>
+#pet{padding:56px 0;background:var(--y);border-block:3px solid var(--line)}
+#pet .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+#pet img{width:100%;border-radius:22px;border:4px solid var(--line);box-shadow:10px 10px 0 var(--line)}
+#pet h2{color:var(--ink)}
+#pet p{font-size:17px;color:var(--ink)}
+.price{display:inline-block;font-family:Jua,sans-serif;font-size:34px;background:#28a050;color:#fff;border:3px solid #2b1708;border-radius:999px;padding:4px 22px;margin:6px 0 14px}
+.rb{background:#2b1708;color:#ffd400;border-color:#2b1708}
+@media(max-width:760px){#pet .wrap{grid-template-columns:1fr}}
+</style>
+<section id="pet"><div class="wrap">
+<img src="pet.webp" alt="우와침팬지 어깨 펫 판매 이미지와 착용 모습">
+<div>
+<h2>우와침팬지 어깨 펫</h2>
+<p>내 아바타 어깨 위에 앉아 손을 흔드는 작은 침팬지예요. 로블록스 마켓에서 <b>‘우와침팬지’</b>를 검색해도 나와요.</p>
+<div class="price">100 로벅스</div>
+<p><b>어깨 펫 구매자 전용 이벤트 예정!</b></p>
+<a class="btn rb" href="https://www.roblox.com/catalog/90425403445697">로블록스 마켓에서 보기</a>
+</div>
+</div></section>
+
+<style>
+#contact{padding:56px 0}
+#contact .box{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+#contact ul{margin:12px 0 0;padding-left:20px}
+#contact .k{font-family:Jua,sans-serif;font-size:22px}
+@media(max-width:760px){#contact .box{grid-template-columns:1fr}}
+footer{background:#2b1708;color:#ffd400;text-align:center;padding:28px 16px;font-size:14px}
+footer p{margin:4px 0;color:#e9d3b4}
+</style>
+<section id="contact"><div class="wrap"><div class="box">
+<div><h2>협찬·광고 문의</h2>
+<p>로블록스·게임·키즈 브랜드와 함께하는 영상과 방송을 기다려요.</p>
+<ul><li>유튜브 3D 애니메이션 쇼츠 (대사 없음, 해외 시청자도 봄)</li><li>유튜브 생방송</li><li>로블록스 아바타 아이템 제작</li></ul></div>
+<div><div class="k">연락 방법</div>
+<p>유튜브 채널의 <b>정보</b> 탭에 있는 비즈니스 문의로 연락해 주세요.</p>
+<a class="btn yt" href="https://www.youtube.com/channel/UCvaQaYHbsGRb8Dus7fLdY5A/about">채널 정보 열기</a></div>
+</div></div></section>
+
+<footer><b>우와침팬지</b><p>이 사이트는 팬과 시청자를 위한 채널 소개 페이지예요. 로블록스와 계란훔치기 게임의 공식 사이트가 아니에요.</p><p class="cpy">© 2026 우와침팬지. 이 사이트의 코드·디자인·글·계산 방식은 우와침팬지의 저작물이에요. 허락 없이 복사·수정·재배포하거나, AI 학습이나 AI로 똑같은 사이트를 만드는 데 쓰는 것을 금지해요. 펫·돌연변이 그림의 권리는 각 원작자(로블록스 계란훔치기 개발사, game.guide)에게 있어요.</p></footer>
+
+<script>
+{
+let BASIS=1798538471; // state.json 기록 시각
+let EGGS=[["유니콘","Unicorn",1798495506],["키츠네","Kitsune",1797117610],["나이트플레임","Nightflame",1798393210],["월드버너","World Burner",1798054506],["천사","ArchAngel",1798146605],["고래","Royal Skywhale",1798273505],["옵시디언 렉스","Obsidian Rex",1798524913],["프리즈머","Prismare",1797439208],["프랙탈 서리","Fractal Frost",1798503305],["크람푸스 고래","Krampus Skywhale",1798538407]];
+const PIC={"Unicorn":"unicorn","Kitsune":"kitsune","Nightflame":"nightflame","World Burner":"worldburner","ArchAngel":"archangel","Royal Skywhale":"skywhale","Obsidian Rex":"obsidian","Prismare":"prismare","Fractal Frost":"fractal","Krampus Skywhale":"krampus"};
+const INC={"Unicorn":"1B","Kitsune":"1.8B","Nightflame":"3B","World Burner":"5B","ArchAngel":"5B","Royal Skywhale":"8B","Obsidian Rex":"12.5B","Fractal Frost":"16B","Prismare":"20B","Krampus Skywhale":"40B"};
+let EVS=[["나비","Butterfly Bloom",1798537800],["슬릭 릭","Slick Rick",1798537201]];
+const EVK={"Butterfly Bloom":"나비","Slick Rick":"슬릭 릭"};
+const SH=[["sxw1dF7Q0BA","멈추지 않는 알 도미노 정체는?","🥚","12월 26일"],["wq_ZMsh4hAk","터지기 직전 알 정체는?","🔴","12월 25일"],["8navFZtfdC0","트리 꼭대기 별 속 정체는?","⭐","12월 24일"],["v55gBXF68uQ","도망치는 눈사람 속 정체는?","⛄","12월 23일"],["DvX2pvSfjEc","벤 양말 속에 든 정체는?","🧦","12월 22일"],["RD0573BXR5M","벤 선물 상자 안에 든 정체는?","🎁","12월 21일"],["-nuqYSdTJXk","Krampus Stole My Egg…","😈","12월 20일"],["5ORdE7onY4M","He Threw My Egg Into SPACE…","🚀","12월 19일"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ago=s=>{s=Math.max(0,s);const m=Math.floor(s/60),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;return d?`${d}일 ${h}시간 전`:h?`${h}시간 ${mm}분 전`:`${mm}분 전`};
+function draw(){
+ const now=Date.now()/1000,max=Math.max(...EGGS.map(e=>now-e[2]));
+ document.getElementById('eggs').innerHTML=EGGS.map(([k,en,t])=>{const a=now-t;return `<div class="eg${a<1800?' new':''}">${PIC[en]?`<img class="pic" src="egg/${PIC[en]}.webp" alt="" loading="lazy">`:''}<span class="n">${esc(k)}</span><span class="en">${esc(en)}</span><span class="t">${ago(a)}</span><span class="en">기본 수익 $${esc(INC[en]||"?")}/초</span><div class="bar"><i style="width:${Math.max(4,a/max*100).toFixed(1)}%"></i></div></div>`}).join('');
+ document.getElementById('evs').innerHTML=EVS.map(([k,en,t])=>`<span>이벤트 ${esc(k)} · ${ago(now-t)}</span>`).join('');
+}
+let LIVE=false;
+function basis(){const b=new Date(BASIS*1000),hm=`${b.getMonth()+1}월 ${b.getDate()}일 ${b.getHours()}:${String(b.getMinutes()).padStart(2,'0')}`;
+ document.getElementById('basis').textContent=LIVE?`실시간 기록이에요 · 마지막 갱신 ${hm} · 5~10분마다 자동으로 새로 고쳐져요.`:`${hm} 기준 기록이에요. 그 뒤에 새로 나온 알은 아직 반영되지 않아요. 실시간 기록은 방송 화면에서 볼 수 있어요.`}
+async function live(){try{const r=await fetch('state.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const st=await r.json();if(!st||!st.divine)return;
+ EGGS=EGGS.map(([k,en,t])=>[k,en,Math.max(t,+st.divine[en]||0)]);
+ if(st.events)EVS=Object.entries(st.events).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([en,t])=>[EVK[en]||en,en,+t]);
+ if(st.updated)BASIS=+st.updated;LIVE=true;basis();draw()}catch(e){}}
+basis();draw();setInterval(draw,30000);live();setInterval(live,60000);
+const L=document.getElementById('list');
+L.innerHTML=SH.map(([id,t,e,d])=>`<a class="sh" href="https://www.youtube.com/shorts/${esc(id)}"><span class="em">${e}</span><span class="tt">${esc(t)}</span><span class="d">${esc(d)}</span></a>`).join('');
+const step=dir=>L.scrollBy({left:dir*(L.clientWidth*0.8),behavior:'smooth'});
+document.getElementById('pv').onclick=()=>step(-1);document.getElementById('nx').onclick=()=>step(1);
+L.tabIndex=0;L.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+// ── 계산기 ──
+const U=[["Qi",1e18],["Qa",1e15],["T",1e12],["B",1e9],["M",1e6],["K",1e3]];
+const parse=s=>{s=String(s).trim().replace(/[$,\s]/g,'');const m=s.match(/^([\d.]+)([a-z]*)$/i);if(!m)return NaN;const u=U.find(x=>x[0].toLowerCase()===m[2].toLowerCase());return m[2]?(u?parseFloat(m[1])*u[1]:NaN):parseFloat(m[1])};
+const fmt=n=>{if(!isFinite(n))return '-';for(const [u,v] of U)if(n>=v)return '$'+(n/v).toFixed(n/v<10?2:n/v<100?1:0)+u;return '$'+n.toFixed(n<10?2:0)};
+const sizeMul=x=>{const r=x**3;return r<=125?r**(37/60):r**0.4*125**(13/60)};
+const wMul=(w,bw)=>(w>0&&bw>0)?sizeMul(Math.cbrt(w/bw)):1;
+const MUT=[["Silver",1.2],["Golden",2.5],["Rainbow",3.5],["Bloom",1.25],["Spirit Bloom",2.5],["Abducted",2.5],["Musical",2.5],["Dark Matter",2.5],["Copper",2.5],["Blacklisted",2.5],["Fractured",2.75],["Scrambled",2.75],["Nitro",2.75],["Spectral",2.75],["Thunderous",2.75],["Arctic",2.8],["Enchanted",2.85],["Maple",2.9],["Wanted",2.9],["Parasite",3],["Frostbite",3],["Candy",3],["Aurora",3.2],["Jolly",4]];
+const GONE=new Set(['Aurora','Parasite','Frostbite','Maple','Wanted','Arctic','Scrambled','Spectral','Thunderous','Musical','Bloom']);
+const VAR=[['Silver',1.2],['Golden',2.5],['Rainbow',3.5]];
+document.getElementById('var').innerHTML=VAR.map(([n,v],i)=>`<label><input type="checkbox" id="va${i}" data-v="${v}" data-var="${n}"><img src="mut/${n.toLowerCase()}.webp" alt="" width="28" height="28">${n} x${v}</label>`).join('');
+document.getElementById('mus').innerHTML=MUT.map(([n,v],i)=>`<label><input type="checkbox" id="mu${i}" data-v="${v}"${['Silver','Golden','Rainbow'].includes(n)?` data-var="${n}"`:''}><img src="mut/${n.toLowerCase().replace(/[^a-z]/g,'')}.webp" alt="" width="28" height="28" loading="lazy">${n} x${v}${GONE.has(n)?'<small class="gone">못 얻음</small>':''}</label>`).join('');
+document.getElementById('snew').innerHTML=MUT.map(([n,v],i)=>`<label><input type="checkbox" id="sx${i}" data-v="${v}"><img src="mut/${n.toLowerCase().replace(/[^a-z]/g,'')}.webp" alt="" width="28" height="28" loading="lazy">${n} x${v}${GONE.has(n)?'<small class="gone">못 얻음</small>':''}</label>`).join('');
+const $=id=>document.getElementById(id);
+const UNITS=['K','M','B','T','Qa','Qi'];
+for(const id of ['base','cur','fs1','fs2','fs3','sw1','sw2']){const inp=document.getElementById(id);if(!inp)continue;const w=document.createElement('span');w.className='uw';inp.parentNode.insertBefore(w,inp);w.appendChild(inp);const sel=document.createElement('select');sel.id=id+'_u';sel.setAttribute('aria-label','단위');sel.innerHTML=UNITS.map(u=>`<option${u==='B'?' selected':''}>${u}</option>`).join('');w.appendChild(sel);
+ const m=String(inp.value).trim().match(/^([\d.,]+)\s*([a-z]+)$/i);if(m){inp.value=m[1];const u=UNITS.find(x=>x.toLowerCase()===m[2].toLowerCase());if(u)sel.value=u}}
+function pv(id){const v=document.getElementById(id).value.trim();if(!v)return NaN;if(/[a-z]$/i.test(v))return parse(v);return parse(v+(document.getElementById(id+'_u')?.value||''))}
+function setV(id,str){const m=String(str).match(/^([\d.]+)([a-z]*)$/i);const inp=document.getElementById(id);if(!m){inp.value=str;return}inp.value=m[1];const sel=document.getElementById(id+'_u');if(sel&&m[2])sel.value=UNITS.find(x=>x.toLowerCase()===m[2].toLowerCase())||sel.value}
+const PETS=[["유니콘","1B","unicorn",1200],["키츠네","1.8B","kitsune",260],["나이트플레임","3B","nightflame",160000],["월드버너","5B","worldburner",120000],["천사","5B","archangel",120000],["고래","8B","skywhale",190000],["옵시디언 렉스","12.5B","obsidian",8500],["프랙탈 서리","16B","fractal",60000],["프리즈머","20B","prismare",8500],["크람푸스 고래","40B","krampus",60000]];
+const SE=[["킹 스네이크","S","3.5M",10000,"king-snake"],["예티","S","5M",1500,"yeti"],["케르베로스","S","8M",9000,"cerberus"],["크라켄","S","15M",18000,"kraken"],["티렉스","S","25M",7500,"trex"],["트랄랄레돈","S","32M",1000,"tralaledon"],["폭풍발톱 늑대","S","36M",7500,"stormclaw-wolf"],["썬더코일","S","42M",1000,"thundercoil"],["우주 해골 보스","S","45M",1000,"cosmic-skeleton-boss"],["호두까기 지휘자","S","55M",15000,"nutcracker-conductor"],["우주 드래곤","S","60M",15000,"cosmic-dragon"],["얼음 드래곤","E","65M",8500,"ice-dragon"],["피닉스","E","85M",2500,"phoenix"],["용암 드래곤","E","100M",14000,"lava-dragon"],["엘 마하","E","130M",90000,"el-maja"],["수사슴","S","145M",180,"stag"],["사탕송곳니","S","175M",15000,"canefang"],["모사사우루스","E","180M",30000,"mosasaurus"],["폭풍 황소","E","215M",30000,"tempest-bull"],["돌연변이 상어","S","215M",60000,"mutant-shark"],["순수 해파리","S","225M",10000,"pure-jellyfish"],["가고일","S","225M",10000,"gargoyle"],["이터널 달 드래곤","E","250M",60000,"eternal-lunar-dragon"],["호두까기 인형 장군","E","300M",35000,"general-nutcracker"],["켄타우로스","S","350M",12000,"centaur"],["면도날 송곳니","S","350M",12000,"razorfang"],["오니 호랑이","E","600M",300,"oni-tiger"],["별빛 여우","S","750M",1500,"starry-fox"],["프로스트혼 비스트","E","800M",35000,"frosthorn-beast"],["고릴라 킹","E","880M",100000,"gorilla-king"],["오로라 해파리","S","900M",15000,"borealis-jellyfish"],["오로라 수사슴","S","1.2B",8500,"aurora-stag"],["페가수스","E","1.3B",65000,"pegasus"],["스켈레톤 호스","E","1.3B",65000,"skeleton-horse"],["셀레스티얼 선라이언","E","2B",17000,"celestial-sunlion"],["빙하뿔 코뿔소","S","2B",8500,"glacierhorn-rhino"],["방랑자","S","2.8B",8500,"tideler"],["초록 사냥꾼","E","3B",8500,"viridian-prowler"],["서리 웬디고","S","3B",15000,"frost-wendigo"],["솔방울 거북","E","4B",35000,"pinecrest-turtle"],["심연턱","E","5B",8500,"abyssjaw"],["프로스트바이트","E","5B",8500,"frostbite"],["한밤의 파괴자","E","8B",35000,"midnight-mauler"]];
+let LIST=PETS;
+function drawPick(sel){const r=$('rar').value;LIST=r==='D'?PETS:SE.filter(p=>p[1]===r).map(p=>[p[0],p[2],'../se/'+p[4],p[3]]);$('petpick').innerHTML=LIST.map(([n,b,img],i)=>`<button type="button" role="radio" data-i="${i}" aria-checked="${i===sel}">${img?`<img src="egg/${img}.webp" alt="">`:''}${esc(n)}<small>$${b}/초</small></button>`).join('')+'<button type="button" role="radio" data-i="x" aria-checked="false"><span style="font-size:30px;line-height:52px">✏</span>다른 펫<small>직접 입력</small></button>'}
+drawPick(1);
+$('rar').addEventListener('change',()=>{drawPick(0);const p=LIST[0];$('baserow').hidden=true;setV('base',p[1]);$('bw').value=p[3];calc()});
+$('petpick').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;$('petpick').querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===bt));const p=LIST[bt.dataset.i];if(p){$('baserow').hidden=true;setV('base',p[1]);$('bw').value=p[3];calc()}else{$('baserow').hidden=false;$('base').value='';$('bw').value='';$('base').focus();calc()}});
+for(const i of [1,2,3])$('fm'+i).innerHTML='<option value="0">돌연변이 없음</option>'+MUT.map(([n,v],j)=>`<option value="${j+1}">${n} x${v}</option>`).join('');
+const RC=[{n:"예티 장군 (General Yeti)",img:"genyeti",r:"이터널",inc:3.5e9,a:["프로스트혼 비스트","800M","frosthorn",35000],b:["호두까기 인형 장군","300M","nutcracker",35000],ok:35000,w:"크리스마스 월드 → 호두까기 인형 왕국 → 호두까기 인형 탑 (스피드 2.5M)",p:"2명이 한 마리씩 · 둘 다 알 1개씩 받음",x:1},
+{n:"뫼비우스 (Mobius)",img:"mobius",r:"디바인",inc:55e9,a:["프랙탈 서리","16B","fractal",60000],b:["크람푸스 고래","40B","krampus",60000],ok:85500,w:"크리스마스 월드 → 크람푸스 성 → 크람푸스의 선물방 (스피드 150B)",p:"2명이 한 마리씩 · 둘 다 알 1개씩 받음",x:1},
+{n:"이퀴녹스 (Equinox)",img:"equinox",r:"이터널",inc:1.8e9,a:["페가수스","1.3B","pegasus",65000],b:["스켈레톤 호스","1.3B","skeletonhorse",65000],ok:65000,w:"천사와 악마 바이옴 비밀 제단 (폭포 뒤, 스피드 20B 필요, 밤에 열림)",p:"혼자 또는 2명이 한 마리씩"},
+{n:"에테론 (Aetheron)",img:"aetheron",r:"디바인",inc:6.9e9,a:["천사 ArchAngel","5B","archangel",120000],b:["월드버너","5B","worldburner",120000],ok:120000,w:"천사와 악마 바이옴 비밀 제단 (폭포 뒤, 스피드 20B 필요, 밤에 열림)",p:"혼자 또는 2명이 한 마리씩"},
+{n:"스피릿 월드 가디언",img:"swg",r:"등급 확인 안 됨",inc:15e9,inc2:26e9,a:["셀레스티얼 선라이언","2B","sunlion",17000],b:["고래 Royal Skywhale","8B","skywhale",190000],ok:40000,w:"마법의 숲 합성 방 (봉인된 나무 → 밴조 다리 뒤)",p:"2명 필요, 두 사람 모두 두 펫을 가지고 있어야 함",both:1},
+{n:"제노라스 (Xenorath)",img:"xenorath",r:"디바인",inc:25e9,a:["옵시디언 렉스","12.5B","obsidian",8500],b:["네불로스 크라켄","8.5B","kraken",8500],ok:8500,w:"외계 행성 → 외계 라군 렐릭 게이트 (렐릭 7개 필요)",p:"2명이 한 마리씩 · 결과는 내 펫 기준",x:1}];
+const pic=(x)=>x[2]?`<img src="egg/${x[2]}.webp" alt="">`:`<span class="ph">?</span>`;
+const mx=(c,x)=>c.inc/parse(x[1]);
+$('recipes').innerHTML=RC.map((c,i)=>`<button type="button" role="radio" data-i="${i}" aria-checked="${i===0}"><span class="row">${pic(c.a)}${esc(c.a[0])} + ${pic(c.b)}${esc(c.b[0])}</span><span class="row">→ ${c.img?`<img src="egg/${c.img}.webp" alt="">`:""}${esc(c.n)} · ${fmt(c.inc)}/초</span><small>${esc(c.r)} · ${esc(c.p)}</small><small>${c.unk?'배율: 재료 펫 기본 수익을 몰라서 확인 안 됨':`배율: ${esc(c.a[0])} × 약 ${mx(c,c.a).toFixed(2)} / ${esc(c.b[0])} × 약 ${mx(c,c.b).toFixed(2)}`}</small></button>`).join('');
+const NOMUT=MUT.filter(([n])=>!['Silver','Golden','Rainbow'].includes(n));
+const mimg=n=>`mut/${n.toLowerCase().replace(/[^a-z]/g,'')}.webp`;
+function card(k,p){return `<div class="fci">${p[2]?`<img src="egg/${p[2]}.webp" alt="">`:'<span class="ph">?</span>'}<b>${esc(p[0])}</b><small>기본 ${fmt(parse(p[1]))}/초 · 기본 ${p[3].toLocaleString()}kg</small></div>
+<label class="fl">무게 (kg)<input id="${k}kg" type="number" min="0" step="any" placeholder="${p[3].toLocaleString()}"></label>
+<label class="fl">게임에 나온 수익 (선택)<span class="uw"><input id="${k}in" inputmode="decimal" placeholder="모르면 비워요"><select id="${k}in_u">${UNITS.map(u=>`<option${u==='B'?' selected':''}>${u}</option>`).join('')}</select></span></label>
+<div class="fap">적용 수익 <b id="${k}ap">-</b></div>
+<span class="lab2">변형 — 하나만</span><div class="vr" id="${k}v">${[['없음',1],['Silver',1.2],['Golden',2.5],['Rainbow',3.5]].map(([n,v],i)=>`<label><input type="radio" name="${k}v" value="${v}" data-n="${n}"${i?'':' checked'}>${n==='없음'?'':`<img src="${mimg(n)}" alt="" width="20" height="20">`}${n}${i?` x${v}`:''}</label>`).join('')}</div>
+<span class="lab2">돌연변이 — 더해져요</span><div class="mu mu2" id="${k}m">${NOMUT.map(([n,v])=>`<label><input type="checkbox" data-v="${v}" data-n="${n}"><img src="${mimg(n)}" alt="" width="20" height="20" loading="lazy">${n} x${v}</label>`).join('')}</div>`}
+let RI=-1;
+function side(k,p){const K=parseFloat($(k+'kg').value)>0?parseFloat($(k+'kg').value):p[3],x=Math.cbrt(K/p[3]),sm=sizeMul(x),bi=parse(p[1]);
+ const vv=document.querySelector(`input[name="${k}v"]:checked`),ms=[...document.querySelectorAll('#'+k+'m input:checked')];
+ let T=1+(+vv.value-1)+ms.reduce((t,m)=>t+(+m.dataset.v-1),0);const tr=[...(vv.dataset.n!=='없음'?[vv.dataset.n]:[]),...ms.map(m=>m.dataset.n)];
+ const I=pv(k+'in');let A=bi*sm*T,fromIn=false;if(isFinite(I)&&I>0){A=I;T=I/(bi*sm);fromIn=true}
+ $(k+'ap').textContent=fmt(A)+'/초';return{p,K,x,sm,T,A,tr,fromIn}}
+function rc(i){const c=RC[i];
+ const solo=!c.both;
+ if(i!==RI){RI=i;$('fsel').innerHTML=[c.a,c.b].map((x,j)=>`<option value="${j}">${esc(x[0])}</option>`).join('');$('fca').innerHTML=card('fa',c.a);$('fca').dataset.j='0';$('fcb').innerHTML=card('fb',c.b)}
+ $('fsw').hidden=!solo;$('fcb').hidden=solo;$('fplus').hidden=solo;document.querySelector('.fz').classList.toggle('solo',solo);
+ const pa=solo?[c.a,c.b][+$('fsel').value]:c.a;
+ if(solo&&$('fca').dataset.j!==$('fsel').value){$('fca').innerHTML=card('fa',pa);$('fca').dataset.j=$('fsel').value}
+ const A=side('fa',pa),B=solo?null:side('fb',c.b),W=(B&&B.A>A.A)?B:A;
+ const nch=[...document.querySelectorAll('#snew input:checked')],add=nch.reduce((t,x)=>t+(+x.dataset.v-1),0),addN=nch.map(x=>x.parentNode.textContent.replace('못 얻음','').trim());
+ const kgOut=W.K*c.ok/W.p[3],T=W.T+add,out=c.inc*W.sm*T;
+ const trTxt=W.fromIn?`게임 수익으로 계산한 배율 x${W.T.toFixed(2)}`:(W.tr.length?W.tr.join(', '):'없음');
+ $('fcr').innerHTML=`<div class="fci">${c.img?`<img src="egg/${c.img}.webp" alt="">`:'<span class="ph">?</span>'}<b>${esc(c.n)}</b><small>${esc(c.r)} · 기본 ${fmt(c.inc)}/초 · 기본 ${c.ok.toLocaleString()}kg</small></div>
+<div class="frow"><span>${B?"이긴 재료":"기준 펫"}</span><b>★ ${esc(W.p[0])}${B?" (수익이 더 높음)":" (내 펫)"}</b></div>
+<div class="frow"><span>새 펫 무게</span><b>${Math.round(kgOut).toLocaleString()}kg</b></div>
+<div class="frow"><span>크기</span><b>${W.x.toFixed(2)}x → 크기 배수 x${W.sm.toFixed(2)}</b></div>
+<div class="frow"><span>이어받는 변이</span><b>${esc(trTxt)}</b></div>
+${add?`<div class="frow"><span>새로 바를 변이</span><b>${esc(addN.join(', '))} → 배율 x${T.toFixed(2)}</b></div>`:''}
+<div class="fbig">${fmt(out)}/초</div>
+<small>${fmt(c.inc)} × 크기 ${W.sm.toFixed(2)} × 배율 ${T.toFixed(2)} = ${fmt(out)} · ${B?`비교: ${esc(A.p[0])} ${fmt(A.A)} | ${esc(B.p[0])} ${fmt(B.A)} · `:`내 ${esc(A.p[0])} ${fmt(A.A)}/초 · `}${B?'이긴 펫':'내 펫'}보다 ${fmt(out-W.A)}/초 더 벌어요${c.inc2?' · 이 펫 기본 수익은 자료마다 15B와 26B로 엇갈려요':''}</small>
+<small>장소: ${esc(c.w)} · ${esc(c.p)}</small>`}
+document.querySelector('.fz').addEventListener('input',()=>rc(RI));document.querySelector('.fz').addEventListener('change',()=>rc(RI));$('snew').addEventListener('change',()=>rc(RI));$('fsel').addEventListener('change',()=>rc(RI));
+$('recipes').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;$('recipes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===bt));rc(+bt.dataset.i)});rc(0);
+function calc(){
+ const base=pv('base'),wt=parseFloat($('wt').value),bw=parseFloat($('bw').value),sz=(wt>0&&bw>0)?Math.cbrt(wt/bw):1,vv=1+[...document.querySelectorAll('#var input:checked')].reduce((t,e)=>t+(+e.dataset.v-1),0);
+ const ms=[...document.querySelectorAll('#mus input:checked')].map(e=>+e.dataset.v);
+ const add=ms.reduce((s,v)=>s+(v-1),0),mm=vv+add,sm=sizeMul(sz),pass=$('pass').checked,cur=pv('cur');
+ let raw,line;
+ if(isFinite(cur)&&cur>0){raw=cur/vv;
+  const e=raw*mm,shown=e*(pass?2:1),ps=isFinite(base)&&base>0?raw/base:NaN;
+  $('r1').textContent=fmt(shown)+'/초';
+  line=`지금 ${fmt(cur)} ÷ 붙어 있는 변형 x${vv.toFixed(2)} = 변형 뺀 수익 ${fmt(raw)}/초${isFinite(ps)?` (기본 ${fmt(base)}의 약 ${ps.toFixed(2)}배 크기)`:''} → ${fmt(raw)} × 배율 x${mm.toFixed(2)}${pass?' × 2 (패스)':''} = ${fmt(shown)}/초 · 판매가 ${fmt(e*100)}`;
+ }else if(isFinite(base)){raw=base*sm;const e=raw*mm,shown=e*(pass?2:1);
+  $('r1').textContent=fmt(shown)+'/초';
+  line=`${fmt(base)} × 크기 x${sm.toFixed(2)}${wt>0&&bw>0?` (${wt.toLocaleString()}kg = ${sz.toFixed(2)}x)`:''} × 배율 x${mm.toFixed(2)}${pass?' × 2 (패스)':''} = ${fmt(shown)}/초 · 판매가 ${fmt(e*100)}`;
+ }else{$('r1').textContent='숫자를 확인해 주세요';line=''}
+ const wb=(wt>0&&bw>0&&isFinite(base))?base*sm:NaN;$('r1w').textContent=isFinite(wb)?`이 무게(${wt.toLocaleString()}kg)의 기본 수익: ${fmt(wb)}/초 (크기 ${sz.toFixed(2)}x, 변형·돌연변이 없이)`:(wt>0?'무게로 기본 수익을 계산하려면 위에서 펫을 골라 주세요':'');
+ $('r1b').textContent=line?line+' · 배율 = 1 + (변형마다 − 1) + (돌연변이마다 − 1)'+(isFinite(cur)&&cur>0?' · 지금 수익 칸에 숫자가 있어서 그 값으로 계산했어요':''):'';
+ // 퓨즈
+ let sumInc=0,fee=0,ok=true;
+ for(const i of [1,2,3]){const inc=pv('fs'+i),m=+$('fm'+i).value;if(!isFinite(inc))ok=false;sumInc+=inc;fee+=inc*180*(m?2:1)}
+ $('r2').textContent=ok?fmt(fee):'숫자를 확인해 주세요';
+ $('r2b').textContent=ok?`세 마리 수익 합 ${fmt(sumInc)}/초 · 비용 = 마리마다 수익 × 3분(180초), 돌연변이 있는 펫은 2배 · 새 펫이 ${fmt(sumInc)}/초 이상 벌어야 세 마리를 갖고 있을 때보다 이득이에요`:'';
+}
+document.getElementById('calc').addEventListener('input',()=>{calc();rc(RI)});calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
