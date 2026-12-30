@@ -39,8 +39,9 @@ nav .wrap{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wra
 nav b{font-family:Jua,sans-serif;font-size:26px;font-weight:400;display:flex;align-items:center;gap:8px}
 nav b img{width:38px;height:38px;border-radius:50%;border:2px solid var(--line)}
 nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
-nav .links a{padding:10px 12px;text-decoration:none;font-weight:700;white-space:nowrap;border-radius:10px}
+nav .links a{flex-shrink:0;padding:10px 12px;text-decoration:none;font-weight:700;white-space:nowrap;border-radius:10px}
 nav .links a:hover{background:rgba(0,0,0,.08)}
+@media(max-width:700px){nav .wrap{gap:4px;padding-top:6px}nav .links{margin-left:0;width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}nav .links::-webkit-scrollbar{display:none}nav .links a{padding:8px 10px;font-size:15px}}
 </style>
 <nav><div class="wrap"><b><img src="chimp.webp" alt="">우와침팬지</b>
 <div class="links"><a href="#divine">디바인 기록</a><a href="#calc">계훔 계산기</a><a href="#shorts">최신 쇼츠</a><a href="#pet">어깨 펫</a><a href="#contact">협찬 문의</a></div></div></nav>
@@ -147,7 +148,7 @@ nav .links a:hover{background:rgba(0,0,0,.08)}
 .fop{display:grid;place-items:center;font-size:28px;font-weight:900;text-align:center}.fop small{font-size:11px;font-weight:700;line-height:1.3}
 .frow{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px dashed rgba(43,23,8,.3);padding-bottom:4px}.frow b{text-align:right}
 .fbig{font-family:Jua,sans-serif;font-size:36px;line-height:1.1;margin-top:4px}
-@media(max-width:900px){.fz{grid-template-columns:1fr}.fop{font-size:22px}.fop br{display:none}}
+@media(max-width:900px){.fz,.fz.solo{grid-template-columns:1fr}.fop{font-size:22px}.fop .ar{display:inline-block;transform:rotate(90deg)}.fop br{display:none}.fz .fcard,.fz>div{min-width:0}}
 footer .cpy{font-size:12px;opacity:.75;margin-top:6px}
 .sel2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.sel2 select{font:inherit;font-size:15px;min-height:44px;padding:0 8px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-width:0}@media(max-width:560px){.sel2{grid-template-columns:1fr}}
 .uw{display:flex;gap:6px;min-width:0}.uw input{flex:1;min-width:0}.uw select{flex:none;width:76px;font:inherit;font-size:16px;min-height:44px;padding:0 6px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
@@ -203,7 +204,7 @@ footer .cpy{font-size:12px;opacity:.75;margin-top:6px}
 <div class="fc" id="fca"></div>
 <div class="fop" id="fplus">+</div>
 <div class="fc" id="fcb"></div>
-<div class="fop">→<small>수익 높은 펫의<br>크기·변이가<br>이어져요</small></div>
+<div class="fop"><span class="ar">→</span><small>수익 높은 펫의<br>크기·변이가<br>이어져요</small></div>
 <div class="fc fr2" id="fcr"></div>
 </div>
 <div class="pp"><div class="pph"><b>합성 후 새로 바를 변이 (선택)</b></div><div class="mu" id="snew"></div></div>
@@ -293,7 +294,7 @@ function draw(){
 }
 let LIVE=false;
 function basis(){const b=new Date(BASIS*1000),hm=`${b.getMonth()+1}월 ${b.getDate()}일 ${b.getHours()}:${String(b.getMinutes()).padStart(2,'0')}`;
- document.getElementById('basis').textContent=LIVE?`실시간 기록이에요 · 마지막 갱신 ${hm} · 5~10분마다 자동으로 새로 고쳐져요.`:`${hm} 기준 기록이에요. 그 뒤에 새로 나온 알은 아직 반영되지 않아요. 실시간 기록은 방송 화면에서 볼 수 있어요.`}
+ const el=document.getElementById('basis');if(LIVE){el.textContent=`실시간 기록이에요 · 마지막 갱신 ${hm} · 5~10분마다 자동으로 새로 고쳐져요.`;}else{el.innerHTML=`${hm} 기준 기록이에요 (이 주소는 자동 갱신이 안 돼요). <a href="https://kimchimpanzee.github.io/wowchimp/" target="_blank" rel="noopener" style="font-weight:800;text-decoration:underline">실시간 디바인 기록 보기 →</a>`}}
 async function live(){try{const r=await fetch('state.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const st=await r.json();if(!st||!st.divine)return;
  EGGS=EGGS.map(([k,en,t])=>[k,en,Math.max(t,+st.divine[en]||0)]);
  if(st.events)EVS=Object.entries(st.events).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([en,t])=>[EVK[en]||en,en,+t]);
