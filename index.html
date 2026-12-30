@@ -348,7 +348,7 @@ function card(k,p){return `<div class="fci">${p[2]?`<img src="egg/${p[2]}.webp" 
 <label class="fl">게임에 나온 수익 (선택)<span class="uw"><input id="${k}in" inputmode="decimal" placeholder="모르면 비워요"><select id="${k}in_u">${UNITS.map(u=>`<option${u==='B'?' selected':''}>${u}</option>`).join('')}</select></span></label>
 <div class="fap">적용 수익 <b id="${k}ap">-</b></div>
 <span class="lab2">변형 — 하나만</span><div class="vr" id="${k}v">${[['없음',1],['Silver',1.2],['Golden',2.5],['Rainbow',3.5]].map(([n,v],i)=>`<label><input type="radio" name="${k}v" value="${v}" data-n="${n}"${i?'':' checked'}>${n==='없음'?'':`<img src="${mimg(n)}" alt="" width="20" height="20">`}${n}${i?` x${v}`:''}</label>`).join('')}</div>
-<span class="lab2">돌연변이 — 더해져요 (무게를 안 적고 수익만 적었으면 꼭 골라 주세요)</span><div class="mu mu2" id="${k}m">${NOMUT.map(([n,v])=>`<label><input type="checkbox" data-v="${v}" data-n="${n}"><img src="${mimg(n)}" alt="" width="20" height="20" loading="lazy">${n} x${v}</label>`).join('')}</div>`}
+<span class="lab2">지금 붙어 있는 돌연변이 — 게임 수익에 이미 들어가 있어요 (무게를 안 적었으면 꼭 정확히 골라 주세요)</span><div class="mu mu2" id="${k}m">${NOMUT.map(([n,v])=>`<label><input type="checkbox" data-v="${v}" data-n="${n}"><img src="${mimg(n)}" alt="" width="20" height="20" loading="lazy">${n} x${v}</label>`).join('')}</div>`}
 let RI=-1;
 function side(k,p){const kin=parseFloat($(k+'kg').value)>0;let K=kin?parseFloat($(k+'kg').value):p[3],x=Math.cbrt(K/p[3]),sm=sizeMul(x);const bi=parse(p[1]);
  const vv=document.querySelector(`input[name="${k}v"]:checked`),ms=[...document.querySelectorAll('#'+k+'m input:checked')];
@@ -371,7 +371,7 @@ function rc(i){const c=RC[i];
  $('fcr').innerHTML=`<div class="fci">${c.img?`<img src="egg/${c.img}.webp" alt="">`:'<span class="ph">?</span>'}<b>${esc(c.n)}</b><small>${esc(c.r)} · 기본 ${fmt(c.inc)}/초 · 기본 ${c.ok.toLocaleString()}kg</small></div>
 <div class="frow"><span>${B?"이긴 재료":"기준 펫"}</span><b>★ ${esc(W.p[0])}${B?" (수익이 더 높음)":" (내 펫)"}</b></div>
 <div class="frow"><span>새 펫 무게</span><b>${W.sizeFromIn?"약 ":""}${Math.round(kgOut).toLocaleString()}kg</b></div>
-<div class="frow"><span>크기</span><b>${W.x.toFixed(2)}x → 크기 배수 x${W.sm.toFixed(2)}${W.sizeFromIn?" (수익과 고른 변이로 계산)":""}</b></div>${W.x>35?`<div class="frow"><span>⚠ 확인</span><b>크기가 ${W.x.toFixed(0)}x로 나와서 이상해요 · 게임에 나온 무게를 적거나 붙어 있는 변이를 모두 골라 주세요</b></div>`:""}
+<div class="frow"><span>크기</span><b>${W.x.toFixed(2)}x → 크기 배수 x${W.sm.toFixed(2)}${W.sizeFromIn?" (수익과 고른 변이로 계산)":""}</b></div>${W.x>35?`<div class="frow"><span>⚠ 확인</span><b>크기가 ${W.x.toFixed(0)}x로 나와서 이상해요 · 게임에 나온 무게를 적거나 붙어 있는 변이를 모두 골라 주세요</b></div>`:(W.sizeFromIn&&W.x<0.9?`<div class="frow"><span>⚠ 확인</span><b>적은 수익에 비해 고른 변이가 너무 많아서 크기가 ${W.x.toFixed(2)}x로 작게 나왔어요 · 게임에 나온 수익에는 지금 붙어 있는 변이가 이미 들어가 있어요 · 진짜로 붙어 있는 변이만 골라 주세요 (앞으로 바를 변이는 아래 "합성 후 새로 바를 변이" 칸에)</b></div>`:"")}
 <div class="frow"><span>이어받는 변이</span><b>${esc(trTxt)}</b></div>
 ${add?`<div class="frow"><span>새로 바를 변이</span><b>${esc(addN.join(', '))} (+${add.toFixed(2)}) → 배율 x${W.T.toFixed(2)} → x${T.toFixed(2)}</b></div><div class="frow"><span>변이로 늘어난 수익</span><b>+${fmt(c.inc*W.sm*add)}/초 (+${(add/W.T*100).toFixed(1)}%)</b></div>`:''}
 <div class="fbig">${fmt(out)}/초</div>
