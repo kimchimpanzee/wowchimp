@@ -158,12 +158,30 @@ async def health(req):
     return web.json_response({"ok": True, **status, "uptime_min": int((time.time() - status["started"]) / 60)})
 
 
+last_check = {"t": 0}
+
+
+async def check(req):
+    """아무에게도 안 가는 점검용 요청: 같은 그룹을 넣고 빼서 받는 사람 0명. OneSignal이 설정을 받아 주는지만 확인."""
+    if time.time() - last_check["t"] < 60:
+        return web.json_response({"wait": "1분에 한 번만 돼요"})
+    last_check["t"] = time.time()
+    if not OS_KEY:
+        return web.json_response({"onesignal": "키 없음"})
+    body = {"app_id": OS_APP, "target_channel": "push", "included_segments": ["Total Users"],
+            "excluded_segments": ["Total Users"], "contents": {"en": "check"}}
+    async with http_session.post("https://api.onesignal.com/notifications?c=push", json=body,
+                                 headers={"Authorization": "Key " + OS_KEY}) as r:
+        return web.json_response({"onesignal_status": r.status, "reply": (await r.text())[:300]})
+
+
 async def main():
     global http_session
     http_session = aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=15))
     app = web.Application()
     app.router.add_get("/", health)
     app.router.add_get("/health", health)
+    app.router.add_get("/check", check)
     runner = web.AppRunner(app)
     await runner.setup()
     await web.TCPSite(runner, "0.0.0.0", PORT).start()
