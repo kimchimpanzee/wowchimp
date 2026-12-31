@@ -42,6 +42,13 @@ ol{margin:0;padding-left:22px}li{margin:4px 0}
 <div class="w">
   <div class="hd"><img src="icon-192.png" alt="우와침팬지 로고"><div><h1>우와침팬지 디바인 알람</h1><p>계란훔치기 디바인 알이 뜨면 바로 알려 줘요</p></div></div>
 
+  <div class="card" id="inapp" hidden style="border-color:#ff6b6b">
+    <h2>⚠️ 카톡·유튜브 같은 앱 안에서는 알람을 켤 수 없어요</h2>
+    <p>아래 버튼을 눌러 <span class="k">크롬</span>(아이폰은 <span class="k">사파리</span>)으로 다시 열어 주세요.</p>
+    <button class="big" id="out">🌐 크롬·사파리로 열기</button>
+    <p class="sm" style="text-align:left;margin-top:8px">버튼이 안 되면: 오른쪽 위 메뉴(⋮ 또는 ···) → "다른 브라우저로 열기"</p>
+  </div>
+
   <div class="card" id="ios">
     <h2>📱 아이폰은 이렇게 해요 (먼저 홈 화면에 추가)</h2>
     <ol>
@@ -87,6 +94,21 @@ const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platf
 const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 if(isIOS)$("android").hidden=true;
 if(/Android/.test(ua)||(isIOS&&standalone))$("ios").hidden=true;
+const APP_URL="https://kimchimpanzee.github.io/wowchimp/app/";
+const inApp=/KAKAOTALK|FBAN|FBAV|Instagram|NAVER\(|Line\/|DaumApps|everytimeApp|YouTube|; wv\)/i.test(ua);
+const pushOK=("serviceWorker" in navigator)&&("PushManager" in window)&&("Notification" in window);
+const blocked=inApp||(!pushOK&&!(isIOS&&!standalone));
+function openOut(){
+  if(/KAKAOTALK/i.test(ua)){location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(APP_URL);return;}
+  if(/Android/.test(ua)){location.href="intent://kimchimpanzee.github.io/wowchimp/app/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(APP_URL)+";end";return;}
+  $("st").textContent="오른쪽 위 메뉴에서 'Safari로 열기'를 눌러 주세요";
+}
+if(blocked){$("inapp").hidden=false;$("out").onclick=openOut;if(/KAKAOTALK/i.test(ua))setTimeout(openOut,400);}
+$("btn").onclick=()=>{
+  if(blocked){$("st").textContent="여기서는 알람을 켤 수 없어요. 위 '크롬·사파리로 열기'를 눌러 주세요";$("inapp").scrollIntoView({behavior:"smooth"});return;}
+  if(isIOS&&!standalone){$("st").textContent="아이폰은 먼저 위 방법으로 홈 화면에 추가해 주세요";return;}
+  $("st").textContent="알람 준비 중이에요. 몇 초 뒤 다시 눌러 주세요";
+};
 function ago(s){s=Math.max(0,s);const m=Math.floor(s/60),h=Math.floor(m/60),d=Math.floor(h/24);return d?d+"일 "+(h%24)+"시간 전":h?h+"시간 "+(m%60)+"분 전":m+"분 전";}
 async function loadList(){
   try{const r=await fetch("../state.json?t="+Date.now(),{cache:"no-store"});const s=await r.json();const now=Date.now()/1000;
@@ -104,6 +126,7 @@ OneSignalDeferred.push(async function(OneSignal){
   const sync=()=>setOn(OneSignal.User.PushSubscription.optedIn===true);
   sync();OneSignal.User.PushSubscription.addEventListener("change",sync);
   $("btn").onclick=async()=>{
+    if(blocked){$("st").textContent="여기서는 알람을 켤 수 없어요. 위 '크롬·사파리로 열기'를 눌러 주세요";return;}
     if(isIOS&&!standalone){$("st").textContent="아이폰은 먼저 위 방법으로 홈 화면에 추가해 주세요";return;}
     if(OneSignal.User.PushSubscription.optedIn){$("st").textContent="이미 켜져 있어요. 디바인이 뜨면 알려 드릴게요!";return;}
     try{await OneSignal.Notifications.requestPermission();if(!OneSignal.User.PushSubscription.optedIn)await OneSignal.User.PushSubscription.optIn();
