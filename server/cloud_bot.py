@@ -14,7 +14,8 @@ OS_KEY = os.environ.get("ONESIGNAL_KEY", "").strip()
 NTFY = os.environ.get("NTFY_TOPIC", "").strip()
 PORT = int(os.environ.get("PORT", "10000"))
 APP_URL = "https://kimchimpanzee.github.io/wowchimp/app/"
-MAX_AGE = 900  # 15분 넘은 알림은 보내지 않음 (재시작 때 옛 알림이 다시 울리는 것 방지)
+MAX_AGE = 900  # 15분 넘은 알림은 보내지 않음
+STARTUP_AGE = 180  # 서버가 다시 켜질 때는 3분 안에 뜬 디바인만 다시 확인 (같은 알람 두 번 방지)
 
 KO = {"Unicorn": "유니콘", "Kitsune": "키츠네", "Nightflame": "나이트플레임", "World Burner": "월드버너",
       "ArchAngel": "천사", "Royal Skywhale": "고래", "Obsidian Rex": "옵시디언 렉스", "Prismare": "프리즈머",
@@ -76,7 +77,7 @@ async def send(session, egg, msg_id, ts):
     lag = round(time.time() - ts, 1)
     jobs = []
     if OS_KEY:
-        body = {"app_id": OS_APP, "target_channel": "push", "included_segments": ["Total Subscriptions"],
+        body = {"app_id": OS_APP, "target_channel": "push", "included_segments": ["Total Users"],
                 "headings": {"en": "DIVINE " + egg, "ko": "🥚 디바인 알 등장!"},
                 "contents": {"en": name + " divine egg spawned!", "ko": name + " 디바인 알이 떴어요!"},
                 "web_url": APP_URL, "ttl": 1800}
@@ -88,9 +89,9 @@ async def send(session, egg, msg_id, ts):
     for j in jobs:
         try:
             async with j as r:
-                body = (await r.text())[:300] if r.status >= 300 else ""
+                body = (await r.text())[:300]
                 print(f"[알람] {name} → {r.url.host} {r.status} (디스코드 알림 후 {lag}초) {body}", flush=True)
-                status.setdefault("results", {})[r.url.host] = {"status": r.status, "error": body[:200]}
+                status.setdefault("results", {})[r.url.host] = {"status": r.status, "reply": body[:200], "at": int(time.time())}
         except Exception as e:
             print("[알람 실패]", e, flush=True)
     status["last_alarm"] = {"egg": egg, "name": name, "discord_ts": ts, "sent_ts": int(time.time()), "lag_sec": lag}
@@ -103,12 +104,12 @@ client = discord.Client(intents=intents)
 http_session = None
 
 
-async def handle(d):
+async def handle(d, max_age=MAX_AGE):
     try:
         ts = int(((int(d["id"]) >> 22) + 1420070400000) / 1000)
     except Exception:
         ts = int(time.time())
-    if time.time() - ts > MAX_AGE:
+    if time.time() - ts > max_age:
         return
     for egg in divines_in(d):
         await send(http_session, egg, d.get("id"), ts)
@@ -129,7 +130,7 @@ async def on_ready():
             except Exception:
                 continue
             for d in batch:
-                await handle(d)
+                await handle(d, STARTUP_AGE)
 
 
 @client.event
