@@ -17,6 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: 알람 서버 깨우기 (Render 무료 서버가 잠들지 않게)
+        continue-on-error: true
+        run: curl -s -m 70 https://wowchimp-alarm.onrender.com/health || true
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
