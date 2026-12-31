@@ -77,7 +77,6 @@ async def send(session, egg, msg_id, ts):
     jobs = []
     if OS_KEY:
         body = {"app_id": OS_APP, "target_channel": "push", "included_segments": ["Total Subscriptions"],
-                "idempotency_key": f"divine-{key}"[:64],
                 "headings": {"en": "DIVINE " + egg, "ko": "🥚 디바인 알 등장!"},
                 "contents": {"en": name + " divine egg spawned!", "ko": name + " 디바인 알이 떴어요!"},
                 "web_url": APP_URL, "ttl": 1800}
@@ -89,7 +88,9 @@ async def send(session, egg, msg_id, ts):
     for j in jobs:
         try:
             async with j as r:
-                print(f"[알람] {name} → {r.status} (디스코드 알림 후 {lag}초)", flush=True)
+                body = (await r.text())[:300] if r.status >= 300 else ""
+                print(f"[알람] {name} → {r.url.host} {r.status} (디스코드 알림 후 {lag}초) {body}", flush=True)
+                status.setdefault("results", {})[r.url.host] = {"status": r.status, "error": body[:200]}
         except Exception as e:
             print("[알람 실패]", e, flush=True)
     status["last_alarm"] = {"egg": egg, "name": name, "discord_ts": ts, "sent_ts": int(time.time()), "lag_sec": lag}
@@ -129,6 +130,11 @@ async def on_ready():
                 continue
             for d in batch:
                 await handle(d)
+
+
+@client.event
+async def on_resumed():
+    status["connected"] = True
 
 
 @client.event
