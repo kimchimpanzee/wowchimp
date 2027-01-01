@@ -68,7 +68,7 @@ function render(el,d){
 const edit=/[?&]edit/.test(location.search);
 const view=document.getElementById('view');
 if(!edit){
-  let last='';
+  let last=null;
   const tick=()=>{const raw=localStorage.getItem(KEY)||'';if(raw!==last){last=raw;render(view,load())}};
   tick();setInterval(tick,700);addEventListener('storage',tick);
 }else{
